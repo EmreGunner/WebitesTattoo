@@ -483,23 +483,26 @@
             "-=0.8"
         );
 
-        // --- HERO VIDEO SCRUB / PARALLAX ---
-        // Instead of scrubbing the video timeline (which requires strict keyframing and a specific video format),
-        // we scale and fade it out as the user scrolls down, giving a heavy cinematic feel.
-        gsap.to('#hero-video', {
-            yPercent: 30,
-            scale: 1.1,
-            opacity: 0,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.hero-content',
-                start: 'top center',
-                end: 'bottom top',
-                scrub: true
+        // --- HERO IMAGE PING-PONG SCRUB / PARALLAX ---
+        // As you scroll down, it scales up and moves down. Scrub makes it reverse (ping-pong) precisely on scroll up.
+        gsap.fromTo('#hero-bg', 
+            { scale: 1, yPercent: 0, opacity: 0.6 },
+            {
+                scale: 1.15,
+                yPercent: 15,
+                opacity: 0.2, // Fade out softly matching An Tattoo style depth
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.hero-content',
+                    start: 'top 50%',
+                    end: 'bottom top',
+                    scrub: true // This guarantees the ping-pong effect perfectly tied to scrollbar
+                }
             }
-        });
+        );
+        
         gsap.to('.hero-content', {
-            yPercent: 50,
+            yPercent: 40,
             opacity: 0,
             ease: 'none',
             scrollTrigger: {
