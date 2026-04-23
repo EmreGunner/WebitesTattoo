@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Necip Ersoy | Tattoo Noir | Sakarya</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        base: '#030303',
+                        surface: '#0a0a0a',
+                        ink: '#EBE4D8',
+                        gold: '#A59275',
+                        muted: '#666666'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Lenis Smooth Scroll */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        body {
+            background-color: #030303;
+            color: #EBE4D8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Noise Overlay */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.15;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            mix-blend-mode: overlay;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: #030303;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pl-text {
+            font-size: clamp(2rem, 4vw, 4rem);
+            overflow: hidden;
+            color: #EBE4D8;
+        }
+        .pl-char {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar { width: 0; }
+
+        /* Typography */
+        .outline-text {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(235, 228, 216, 0.3);
+        }
+        .outline-text-gold {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(165, 146, 117, 0.5);
+        }
+        
+        /* Floating Grid / Calgary Style */
+        .floating-grid {
+            position: relative;
+            width: 100%;
+            height: 150vh;
+            background: #030303;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fg-title {
+            position: absolute;
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+            mix-blend-mode: difference;
+        }
+        .fg-img {
+            position: absolute;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(0.8);
+            transition: filter 0.8s ease;
+            will-change: transform;
+        }
+        .fg-img:hover {
+            filter: grayscale(0%) brightness(1);
+            z-index: 20 !important;
+        }
+
+        /* Horizontal Scroll Gallery */
+        .horizontal-section {
+            height: 100vh;
+            background: #050505;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .horizontal-container {
+            display: flex;
+            gap: 4vw;
+            padding: 0 10vw;
+            width: fit-content;
+            height: 60vh;
+            will-change: transform;
+        }
+        .gallery-card {
+            width: 35vw;
+            min-width: 400px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 120%;
+            object-fit: cover;
+            position: absolute;
+            top: -10%;
+            filter: grayscale(80%);
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 1s ease;
+            transform-origin: center;
+        }
+        .gallery-card:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 40%);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Button Hover */
+        .magnetic-btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 3rem;
+            border: 1px solid rgba(235, 228, 216, 0.3);
+            border-radius: 9999px;
+            transition: border-color 0.5s;
+        }
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #EBE4D8;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 0;
+            border-radius: 50% 50% 0 0;
+        }
+        .magnetic-btn:hover {
+            border-color: transparent;
+        }
+        .magnetic-btn:hover::before {
+            transform: translateY(-100%);
+            border-radius: 0;
+        }
+        .magnetic-btn span {
+            position: relative;
+            z-index: 1;
+            transition: color 0.6s ease;
+        }
+        .magnetic-btn:hover span {
+            color: #030303;
+        }
+
+        /* Nav */
+        .glass-nav {
+            background: rgba(3, 3, 3, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise"></div>
+
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="pl-text font-serif tracking-[0.3em] uppercase">
+            <span class="pl-char">N</span><span class="pl-char">E</span><span class="pl-char">C</span><span class="pl-char">İ</span><span class="pl-char">P</span>
+            <span class="pl-char">&nbsp;</span>
+            <span class="pl-char">E</span><span class="pl-char">R</span><span class="pl-char">S</span><span class="pl-char">O</span><span class="pl-char">Y</span>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full glass-nav z-50 transition-transform duration-500" id="navbar">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 py-6 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl tracking-[0.2em] uppercase text-ink">
+                Tattoo Noir
+            </a>
+            <div class="hidden md:flex gap-10 font-sans text-xs tracking-[0.2em] uppercase text-muted">
+                <a href="#about" class="hover:text-gold transition-colors duration-300">Stüdyo</a>
+                <a href="#gallery" class="hover:text-gold transition-colors duration-300">Galeri</a>
+                <a href="#camp" class="hover:text-gold transition-colors duration-300">Online Kamp</a>
+            </div>
+            <a href="#book" class="font-sans text-xs tracking-widest uppercase border border-white/20 rounded-full px-6 py-3 hover:bg-ink hover:text-base transition-colors duration-300">
+                Randevu
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO (Cinematic Video Background) -->
+    <main>
+        <section class="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden">
+            <!-- Background Video Scrub -->
+            <div class="absolute inset-0 w-full h-full z-0">
+                <div class="absolute inset-0 bg-gradient-to-b from-base/40 via-transparent to-base z-10"></div>
+                <video 
+                    id="hero-video"
+                    src="medcezir-tattoo/tattoo_hero_scrub.mp4" 
+                    class="w-full h-full object-cover opacity-60"
+                    autoplay loop muted playsinline>
+                </video>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10 text-center w-full max-w-[1400px] px-4 flex flex-col items-center hero-content">
+                <p class="hero-anim font-sans text-xs md:text-sm tracking-[0.4em] text-gold uppercase mb-6">
+                    📍 Sakarya | Tattoo Noir
+                </p>
+                <h1 class="hero-anim font-serif text-[clamp(4rem,14vw,14rem)] leading-[0.8] tracking-tighter uppercase text-ink mix-blend-overlay">
+                    Necip <br> <span class="outline-text">Ersoy</span>
+                </h1>
+                <p class="hero-anim mt-10 font-sans text-sm md:text-base text-ink/70 tracking-[0.2em] uppercase max-w-lg mx-auto">
+                    Realistic Tattoo Gallery<br>
+                    <span class="italic text-muted font-serif text-lg lowercase tracking-normal">Black & Grey Ustalığı</span>
+                </p>
+            </div>
+            
+            <div class="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-4 hero-anim opacity-50">
+                <span class="font-sans text-xs tracking-[0.2em] uppercase">Keşfet</span>
+                <div class="w-[1px] h-12 bg-white/30 overflow-hidden relative">
+                    <div class="w-full h-full bg-white absolute top-[-100%] animate-[scrollLine_2s_ease-in-out_infinite]"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLOATING GRID (Like "Masters of our craft" in Calgary site) -->
+        <section id="about" class="floating-grid">
+            <div class="fg-title flex flex-col items-center">
+                <h2 class="font-serif text-[clamp(3rem,8vw,8rem)] leading-[0.9] tracking-tight uppercase text-ink mb-6">
+                    Gölgelerin <br><span class="italic text-gold">Ustalığı</span>
+                </h2>
+                <p class="font-sans text-muted text-sm md:text-base tracking-[0.1em] uppercase max-w-md bg-base/50 p-4 rounded-full backdrop-blur-md">
+                    Sıradan bir dövmenin ötesinde sanat
+                </p>
+            </div>
+
+            <!-- Floating Images with parallax speeds -->
+            <!-- Top Left -->
+            <img src="https://instagram.fada1-13.fna.fbcdn.net/v/t51.71878-15/503208811_1052623113462909_6713100761381661553_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&ig_cache_key=MzM5ODE4Njk5MjY1NzY2ODc5Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjU0MHg5NjAuc2RyLkMzIn0%3D&_nc_ohc=GZkTUKCnXusQ7kNvwFOhoDD&_nc_oc=AdrIRMVwAilBzC6cDcyYaH37bz8SdpN8uoj7y1QrHlI9FnSYlL21KNVVGjr4pdHwAtY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-13.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af13PGqQdmblDOMxGeXKd_eU-6Ui3meykMMmpzpeo_frRQ&oe=69F0013A" 
+                 class="fg-img w-[25vw] max-w-[300px] h-auto rounded-sm top-[10%] left-[5%]" data-speed="0.8" alt="Tattoo 1">
+            
+            <!-- Bottom Left -->
+            <img src="https://instagram.fada1-15.fna.fbcdn.net/v/t51.71878-15/503902358_679515891641008_8034421159815440441_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=101&ig_cache_key=MzM4MDE2MDc2ODkyMDQ1ODYwOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjU0MHg5NjAuc2RyLkMzIn0%3D&_nc_ohc=1ZXtYdHZ4l8Q7kNvwHWLWiQ&_nc_oc=AdpapwtC4ndgE02VI8Jjdjg6Ll4N63tqBX7neVNA3YV4pTddpAXwj9lss72YfRs2VWA&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-15.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af12BkCZjO4HJTzAT6Cvz_hX8VOJHeFznuJEhV3u2ZlDmQ&oe=69F02F1C" 
+                 class="fg-img w-[20vw] max-w-[250px] h-auto rounded-sm bottom-[15%] left-[15%]" data-speed="1.4" alt="Tattoo 2">
+
+            <!-- Top Right -->
+            <img src="https://instagram.fada1-12.fna.fbcdn.net/v/t51.82787-15/541712425_18056320400397533_38611838099732002_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&ig_cache_key=MzcxNjY3OTMwNjc4NjQwNzExOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjkxMHgxMjEzLnNkci5DMyJ9&_nc_ohc=2Z5uekPKn18Q7kNvwH8P_R6&_nc_oc=Adr1ESphMmfbydA8qgN3RhXXaire4URojH_IQXGsNyIHRzn5DcvNf1gwd7S2_7dj9eo&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-12.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af14QtyGqmfEW88D7QoWlMGPPVD6AK0vBcc2xYmiHcclgg&oe=69EFF840" 
+                 class="fg-img w-[22vw] max-w-[280px] h-auto rounded-sm top-[20%] right-[8%]" data-speed="1.1" alt="Tattoo 3">
+
+            <!-- Bottom Right -->
+            <img src="https://instagram.fada1-13.fna.fbcdn.net/v/t51.82787-15/670864582_18079122710397533_6523194819880105133_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&ig_cache_key=Mzg3NzczMTg1NjUzNjA3MDk5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=Wp4cfrVWxbEQ7kNvwFnQAim&_nc_oc=AdohhKPXQo5KfQfz8y4KAdqDKBqLxZ0FfxSnl5Pdzburj3h7Wz4cjClJahsDDbE3ZcA&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-13.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af31AeiVHAZH_7gjvh47XqsERkPk4xEuMLUA-N-3T8lsUg&oe=69F01EC8" 
+                 class="fg-img w-[28vw] max-w-[350px] h-auto rounded-sm bottom-[10%] right-[12%]" data-speed="0.9" alt="Tattoo 4">
+                 
+            <!-- Center subtle -->
+            <img src="https://instagram.fada1-15.fna.fbcdn.net/v/t51.82787-15/670906102_18078875888397533_1465475800760046196_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&ig_cache_key=Mzg3NTk0NjA5ODEyMDc2NTIxNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=9u7QXZ2xWgUQ7kNvwHVaple&_nc_oc=AdpJ_1JMYXClcHh4rbtNwloCRXq9WU1ZgXAK-D7P5lrAcBuEp5A3JF0bSg7QAhjrdT8&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-15.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af2dw2cyJsyjZmx1Eh0sdAk5ErSsmbjnnEj9W1ZW4--6dw&oe=69F02B9B" 
+                 class="fg-img w-[18vw] max-w-[220px] h-auto rounded-sm top-[40%] left-[30%] opacity-40 blur-[2px]" data-speed="1.6" alt="Tattoo 5">
+        </section>
+
+        <!-- HORIZONTAL SCROLL GALLERY -->
+        <section id="gallery" class="py-32">
+            <div class="px-6 md:px-12 max-w-[1600px] mx-auto mb-16 flex justify-between items-end">
+                <h2 class="gsap-fade-up font-serif text-[clamp(2.5rem,6vw,6rem)] leading-none tracking-tighter">
+                    Realistic <br><span class="italic text-gold">Tattoo Gallery</span>
+                </h2>
+                <a href="https://www.instagram.com/realistictattoogallery" target="_blank" class="gsap-fade-up font-sans text-xs tracking-widest uppercase hover:text-gold transition-colors pb-2">
+                    @realistictattoogallery ↗
+                </a>
+            </div>
+
+            <!-- The Pinned Section -->
+            <div class="horizontal-section" id="horizontal-section">
+                <div class="horizontal-container" id="horizontal-container">
+                    
+                    <div class="gallery-card">
+                        <img src="https://instagram.fada1-15.fna.fbcdn.net/v/t51.82787-15/669869852_18078843386397533_7307564865327863821_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&ig_cache_key=Mzg3NTc0OTQ1NDgxMzA3OTI0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=ZI1VM4I1rkcQ7kNvwHajKxa&_nc_oc=AdqvgnHQvaTcFGQMMuT_Tn1YYPsSJKNhT1N38VY_oxtWRvLr76itmvnMe4907qXYXyM&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-15.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af1xplHgVyNLIFaYnP0JPn8khlhnw75prXbF6T9TdMIPMA&oe=69F00A7B" alt="Work 1" class="img-parallax">
+                        <div class="gallery-overlay">
+                            <span class="font-sans text-xs tracking-widest uppercase text-white">İncele</span>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-card mt-[10vh]">
+                        <img src="https://instagram.fada1-14.fna.fbcdn.net/v/t51.82787-15/670311347_18078694895397533_8190010114741485912_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&ig_cache_key=Mzg3NDU3MTExOTYxMjcxNDc4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=Cy68AXbIM-sQ7kNvwEfB6WA&_nc_oc=AdoLitTLcvoNKXcF_83DU5TWvj_744etLYvFkD9zsfCETvXDp4MDt5ALr78xx7b0YQA&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-14.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af2w0UugIHg5OfLOHjJUNIbs5vjaYVK9JCCmN7LtLhIhRA&oe=69F00BB3" alt="Work 2" class="img-parallax">
+                        <div class="gallery-overlay">
+                            <span class="font-sans text-xs tracking-widest uppercase text-white">İncele</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <img src="https://instagram.fada1-13.fna.fbcdn.net/v/t51.82787-15/669988571_18078561164397533_5080700080626158994_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&ig_cache_key=Mzg3MzU3NTkzNTk4NzI0NTQ1MjE4MDc4NTYxMTYxMzk3NTMz.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjExNzB4MjA4MC5zZHIuQzMifQ%3D%3D&_nc_ohc=kXzgCUTF8NsQ7kNvwEfv2DL&_nc_oc=AdoGL-47qk0TImW2qYBmQw-sET2WIfgNzxVUX-B8lsZOhBI1XANCnULrFz3zl93QrZk&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-13.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af0z_3f4ZDphYGzn_aH89eQjCMGE6tZy6ZRDq6z8IUDs3A&oe=69F024E0" alt="Work 3" class="img-parallax">
+                        <div class="gallery-overlay">
+                            <span class="font-sans text-xs tracking-widest uppercase text-white">İncele</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card mt-[5vh]">
+                        <img src="https://instagram.fada1-13.fna.fbcdn.net/v/t51.82787-15/654476790_18076039496397533_6641872418863423787_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ig_cache_key=Mzg1NjkwNTk1MDI5NzA4ODc2OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTkyMC5zZHIuQzMifQ%3D%3D&_nc_ohc=ieC930wNz_MQ7kNvwFWb0PA&_nc_oc=AdrstnXu23amk4kgfWekPtBSY_OUoZj0eAug6RjvurRyyV-sXuuPHqEbBFdnjCJ5DWo&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-13.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af3_2wYg1vLL49G5eGIB4EIy6Rck4AxA0g575wXZ8MvgKA&oe=69F0044A" alt="Work 4" class="img-parallax">
+                        <div class="gallery-overlay">
+                            <span class="font-sans text-xs tracking-widest uppercase text-white">İncele</span>
+                        </div>
+                    </div>
+                    
+                    <!-- View All CTA inside scroller -->
+                    <div class="flex items-center justify-center pl-12 pr-24 h-full">
+                        <a href="https://www.instagram.com/realistictattoogallery" target="_blank" class="magnetic-btn w-48 h-48 rounded-full border border-gold flex items-center justify-center group">
+                            <span class="font-serif italic text-2xl text-gold group-hover:text-base transition-colors duration-500">Tümünü <br>Gör</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONLINE KAMP (Editorial Split) -->
+        <section id="camp" class="relative py-32 md:py-48 px-6 md:px-12 max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+                <!-- Image Left -->
+                <div class="md:col-span-5 h-[70vh] w-full overflow-hidden rounded-sm relative group">
+                    <img src="https://instagram.fada1-15.fna.fbcdn.net/v/t51.82787-15/649234566_17942829447136030_496503131531177483_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ig_cache_key=Mzg0OTczOTA0MjUxNDU1MDc2MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTM1MC5zZHIuQzMifQ%3D%3D&_nc_ohc=2UjvEFtaolkQ7kNvwHNNZOQ&_nc_oc=AdqIxS71RyVVeHF7fhbsZ_tnL_85XhDlblpf0rOOchRpj4Y2p8FK3Z1tqtuBFZQ7-YQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-15.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af2wCLPOZ9PA0dvbM5na_nG1-wQ8otXml4LUY9CRmIsvnQ&oe=69F01B63" 
+                         alt="Kamp Image" 
+                         class="gsap-parallax-img w-full h-[120%] absolute top-[-10%] object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-1000">
+                </div>
+                
+                <!-- Text Right -->
+                <div class="md:col-span-6 md:col-start-7 flex flex-col justify-center">
+                    <div class="gsap-fade-up font-sans text-xs tracking-[0.4em] uppercase text-gold mb-6 flex items-center gap-4">
+                        <span class="w-8 h-[1px] bg-gold"></span> Eğitim & Vizyon
+                    </div>
+                    <h2 class="gsap-fade-up font-serif text-[clamp(3rem,5vw,5rem)] leading-none tracking-tight mb-10">
+                        Sanatınızı <br>
+                        <span class="outline-text-gold italic">Zirveye Taşıyın.</span>
+                    </h2>
+                    <p class="gsap-fade-up font-sans text-muted text-lg leading-relaxed max-w-[50ch] mb-12">
+                        Gerçekçilik ve siyah & gri dövme alanında uzmanlaşmak isteyenler için hazırladığımız <strong>Online Kamp</strong> ile gölge teknikleri, makine hakimiyeti ve detayların gizemini çözün. Kendi potansiyelinizi keşfetmek için DM üzerinden bilgi alabilirsiniz.
+                    </p>
+                    
+                    <div class="gsap-fade-up">
+                        <a href="https://www.instagram.com/necipersoy.tattoo/" target="_blank" class="magnetic-btn">
+                            <span class="font-sans text-xs tracking-widest uppercase">Online Kamp İçin DM</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER CTA (Massive AIDA Action) -->
+        <section id="book" class="relative h-screen w-full flex flex-col justify-center items-center overflow-hidden border-t border-white/5 bg-[#010101]">
+            
+            <!-- Faded Background Image -->
+            <div class="absolute inset-0 z-0 opacity-20 filter grayscale blur-sm mask-radial pointer-events-none">
+                <img src="https://instagram.fada1-13.fna.fbcdn.net/v/t51.82787-15/629486355_18071779016397533_315432658259253370_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ig_cache_key=MzgyNTkzNTg0OTg5NzE5MDM5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQzMi5zZHIuQzMifQ%3D%3D&_nc_ohc=JH8S8Fl8jxgQ7kNvwE3O3xx&_nc_oc=Adoic3AUmuMm1TUCxq5uFLa6rBVbayb4Z1agU6Oz-f8t13xLJ3FqD8SNM49vD0ICbRY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fada1-13.fna&_nc_gid=qCO8jwm5CmonW2t6R6oiLw&_nc_ss=7a22e&oh=00_Af0ec8FXrvrjp2EHsH70o1-7rVtqJqeaGR5M5530NYA7lA&oe=69F006CE" 
+                     class="footer-bg-parallax w-full h-[120%] absolute top-[-10%] object-cover" alt="Footer bg">
+            </div>
+
+            <div class="relative z-10 text-center flex flex-col items-center">
+                <p class="gsap-fade-up font-sans text-xs tracking-[0.4em] uppercase text-gold mb-8">Tattoo Noir | Sakarya</p>
+                
+                <h1 class="gsap-fade-up font-serif text-[clamp(4rem,10vw,10rem)] leading-[0.85] tracking-tighter uppercase mb-16">
+                    Randevu <br>
+                    <span class="italic text-muted">İçin</span> DM
+                </h1>
+                
+                <a href="https://www.instagram.com/necipersoy.tattoo/" target="_blank" class="gsap-fade-up magnetic-btn border-gold group hover:border-gold">
+                    <span class="font-sans text-sm tracking-[0.2em] uppercase text-gold group-hover:text-base transition-colors duration-500">Mesaj Gönder</span>
+                </a>
+            </div>
+
+            <!-- Footer Bottom Links -->
+            <div class="absolute bottom-8 w-full px-6 md:px-12 flex flex-col md:flex-row justify-between items-center font-sans text-[10px] tracking-[0.2em] uppercase text-muted z-10 gap-4">
+                <p>© 2026 Necip Ersoy. Tüm Hakları Saklıdır.</p>
+                <div class="flex gap-8">
+                    <a href="https://instagram.com/necipersoy.tattoo" target="_blank" class="hover:text-gold transition-colors">@necipersoy.tattoo</a>
+                    <a href="https://instagram.com/realistictattoogallery" target="_blank" class="hover:text-gold transition-colors">@realistictattoogallery</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GSAP & Lenis Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- LENIS SMOOTH SCROLL ---
+        const lenis = new Lenis({
+            duration: 2.0, 
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // --- PRELOADER & INITIAL REVEAL ---
+        const tl = gsap.timeline();
+        tl.to('.pl-char', {
+            y: '0%', duration: 1.2, ease: 'expo.out', stagger: 0.05, delay: 0.2
+        })
+        .to('.pl-char', {
+            y: '-100%', duration: 0.8, ease: 'expo.in', stagger: 0.03, delay: 0.5
+        })
+        .to('.preloader', {
+            yPercent: -100, duration: 1.2, ease: 'power4.inOut'
+        }, "-=0.2")
+        .fromTo('.hero-anim', 
+            { y: 100, opacity: 0 }, 
+            { y: 0, opacity: 1, duration: 1.5, ease: 'expo.out', stagger: 0.1 },
+            "-=0.8"
+        );
+
+        // --- HERO VIDEO SCRUB / PARALLAX ---
+        // Instead of scrubbing the video timeline (which requires strict keyframing and a specific video format),
+        // we scale and fade it out as the user scrolls down, giving a heavy cinematic feel.
+        gsap.to('#hero-video', {
+            yPercent: 30,
+            scale: 1.1,
+            opacity: 0,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.hero-content',
+                start: 'top center',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+        gsap.to('.hero-content', {
+            yPercent: 50,
+            opacity: 0,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.hero-content',
+                start: 'top 30%',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        // --- FLOATING GRID (Masters of Craft) ---
+        gsap.utils.toArray('.fg-img').forEach(img => {
+            const speed = img.getAttribute('data-speed') || 1;
+            gsap.to(img, {
+                y: () => -200 * speed, // moves up
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.floating-grid',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1.5
+                }
+            });
+        });
+
+        // --- HORIZONTAL SCROLL GALLERY ---
+        const horizontalSection = document.getElementById('horizontal-section');
+        const horizontalContainer = document.getElementById('horizontal-container');
+
+        // Pin the section and scroll the container horizontally
+        gsap.to(horizontalContainer, {
+            x: () => -(horizontalContainer.scrollWidth - window.innerWidth + window.innerWidth * 0.1),
+            ease: 'none',
+            scrollTrigger: {
+                trigger: horizontalSection,
+                start: 'center center',
+                end: () => `+=${horizontalContainer.scrollWidth}`,
+                pin: true,
+                scrub: 1.5,
+                invalidateOnRefresh: true
+            }
+        });
+
+        // Image Parallax inside horizontal gallery cards
+        gsap.utils.toArray('.img-parallax').forEach(img => {
+            gsap.to(img, {
+                xPercent: -20,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: horizontalSection,
+                    start: 'top bottom',
+                    end: () => `+=${horizontalContainer.scrollWidth + window.innerHeight}`,
+                    scrub: 1.5
+                }
+            });
+        });
+
+        // --- STANDARD PARALLAX & FADE UPs ---
+        gsap.utils.toArray('.gsap-parallax-img').forEach(img => {
+            gsap.to(img, {
+                yPercent: 15,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: img.parentElement,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+
+        gsap.to('.footer-bg-parallax', {
+            yPercent: 20,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '#book',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        gsap.utils.toArray('.gsap-fade-up').forEach(el => {
+            gsap.from(el, {
+                y: 60,
+                opacity: 0,
+                duration: 1.5,
+                ease: 'expo.out',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // --- NAVBAR HIDE ON SCROLL ---
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('navbar');
+        
+        lenis.on('scroll', (e) => {
+            const currentScrollY = e.animatedScroll;
+            if (currentScrollY > 100) {
+                if (currentScrollY > lastScrollY) {
+                    // Scroll down
+                    navbar.style.transform = 'translateY(-100%)';
+                } else {
+                    // Scroll up
+                    navbar.style.transform = 'translateY(0)';
+                }
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScrollY = currentScrollY;
+        });
+
+    </script>
+
+    <style>
+        /* Keyframes for the hero scroll line */
+        @keyframes scrollLine {
+            0% { top: -100%; }
+            50% { top: 0%; }
+            100% { top: 100%; }
+        }
+    </style>
+</body>
+</html>
